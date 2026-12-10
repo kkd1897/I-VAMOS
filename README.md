@@ -46,6 +46,25 @@ I-VAMOS/
 
 ---
 
+## Hardware Requirements & Physical Setup
+
+To reproduce the physical **I-VAMOS** voting booth prototype as described in the CHI '26 paper, prepare the following hardware components:
+
+| Component | Recommended Specification | Role in I-VAMOS |
+| :--- | :--- | :--- |
+| **Offline Compute Unit** | Mini PC or laptop running Windows 10/11 (x64), **disconnected from network** | Runs local OpenCV + TesserOCR + Windows SAPI TTS completely offline for ballot secrecy |
+| **Overhead Camera** | USB UVC webcam with manual focus support (e.g., Arducam UVC camera, 640×480+ @ 30 FPS) | Captures the ballot reading zone through the overhead camera mount |
+| **3D-Printed Ballot Guide & Spring-Loaded Stamp** | Custom 3D-printed fixture & stamp housing ([ACM DL Supplemental 3D Models](https://dl.acm.org/doi/suppl/10.1145/3772318.3791336/suppl_file/3772318.3791336-supplemental-material-4.zip)) | Aligns the paper ballot mechanically under the camera ROI and positions the voting stamp accurately |
+| **Headphones / Earphones** | Standard wired 3.5 mm or USB headphones | Delivers private auditory guidance (candidate numbers, alignment beeps, confirmation chimes, and candidate TTS) |
+| **External Monitor *(Optional)*** | Standard desktop/portable display | Shows enlarged high-contrast visual enhancement views (Light / Dark mode via `d`) for low-vision voters |
+
+### Physical Setup Notes
+1. Mount the webcam directly above the 3D-printed ballot sliding guide so the candidate name column centers inside the ROI (`65% × 15%` of frame) and adjacent candidate numbers (`1–10`) appear in the left search strip.
+2. Disable auto-focus or lock manual focus on the ballot plane to prevent focus hunting while the voter slides the paper ballot.
+3. Run `python tools/calibrate_camera.py` once with a printed 8×5 chessboard pattern whenever the camera or mounting height changes.
+
+---
+
 ## Setup (Windows 10/11, Offline-Ready)
 
 1. **Install Python 3.10+** and dependencies:
